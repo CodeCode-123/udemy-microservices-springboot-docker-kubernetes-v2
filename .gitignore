@@ -69,3 +69,5 @@ Desktop.ini
 ### Logs & Environment Secrets ###
 *.log
 .env
+prod.env
+qa.env
