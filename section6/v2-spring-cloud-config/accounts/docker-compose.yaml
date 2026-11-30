@@ -1,7 +1,49 @@
 name: eazybank-microservices
 services:
+  rabbit:
+    image: rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - eazybank
+
+  configserver:
+    image: "codecode123/configserver:s6-v2"
+    container_name: configserver-ms
+    restart: unless-stopped
+    ports:
+      - "8071:8071"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8071/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    depends_on:
+      rabbit:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
+    networks:
+      - eazybank
+
   accounts:
-    image: "codecode123/accounts:s4-v2"
+    image: "codecode123/accounts:s6-v2"
     container_name: accounts-ms
     restart: unless-stopped
     ports:
@@ -10,11 +52,18 @@ services:
       resources:
         limits:
           memory: 700m
+    depends_on:
+      configserver:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8071/
+      SPRING_PROFILES_ACTIVE: default
     networks:
       - eazybank
 
   loans:
-    image: "codecode123/loans:s4-v2"
+    image: "codecode123/loans:s6-v2"
     container_name: loans-ms
     restart: unless-stopped
     ports:
@@ -23,11 +72,18 @@ services:
       resources:
         limits:
           memory: 700m
+    depends_on:
+      configserver:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8071/
+      SPRING_PROFILES_ACTIVE: default
     networks:
       - eazybank
 
   cards:
-    image: "codecode123/cards:s4-v2"
+    image: "codecode123/cards:s6-v2"
     container_name: cards-ms
     restart: unless-stopped
     ports:
@@ -36,6 +92,13 @@ services:
       resources:
         limits:
           memory: 700m
+    depends_on:
+      configserver:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
+      SPRING_CONFIG_IMPORT: configserver:http://configserver:8071/
+      SPRING_PROFILES_ACTIVE: default
     networks:
       - eazybank
 
