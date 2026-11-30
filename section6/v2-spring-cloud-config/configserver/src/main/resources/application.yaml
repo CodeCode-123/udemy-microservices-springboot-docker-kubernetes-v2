@@ -13,12 +13,26 @@ spring:
           timeout: 5
           clone-on-start: true
           force-pull: true
-#        native:
-#          search-locations: classpath:/config
-#          search-locations: "file:///Users//ada1//Desktop//config"
+
+
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 server:
   port: 8071
+
+encrypt:
+  key: "c3a3f3cdf4dce4145932ed6b5585367f3dc7ad979b1794e983aaa5910df185d8"
+
 
 logging:
   pattern:
