@@ -117,7 +117,7 @@
 				<version>3.5.2</version>
 				<configuration>
 					<from>
-						<image>amazoncorretto:25-alpine</image>
+						<image>eclipse-temurin:25-jre-alpine</image>
 						<platforms>
 							<platform>
 								<architecture>arm64</architecture>
