@@ -3,6 +3,7 @@ package com.eazybytes.accounts.controller;
 import com.eazybytes.accounts.dto.CustomerDetailsDto;
 import com.eazybytes.accounts.dto.ErrorResponseDto;
 import com.eazybytes.accounts.service.ICustomerService;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -55,7 +56,8 @@ public class CustomerController {
             )
     })
     @GetMapping("/fetchCustomerDetails")
-    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(
+//    @CircuitBreaker(name="customerServiceClient", fallbackMethod = "getCustomerFallback")
+    public ResponseEntity<?> fetchCustomerDetails(
             @RequestHeader("eazybank-correlation-id") String correlationId,
             @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
             String mobileNumber) {
@@ -63,4 +65,9 @@ public class CustomerController {
         CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber, correlationId);
         return ResponseEntity.status(HttpStatus.SC_OK).body(customerDetailsDto);
     }
+
+//    public ResponseEntity<?> getCustomerFallback(String correlationId, String mobileNumber, Throwable t) {
+//        return ResponseEntity.status(HttpStatus.SC_NOT_FOUND)
+//                .body("An error occurred. Please try after some time or contact support team!!!");
+//    }
 }
