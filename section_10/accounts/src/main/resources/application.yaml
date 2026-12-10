@@ -82,3 +82,18 @@ resilience4j.circuitbreaker:
 #  instances:
 #    customerServiceClient:
 #      base-config: default
+
+resilience4j:
+  retry:
+    configs:
+      default:
+        maxAttempts: 3  #total 3 times, including original requests + retries
+        waitDuration: 500 # the circuitbreaker default timeout is 1 sec, the retry total time is 3 * 0.5s = 1.5s, the circuitbreaker will be trigger before timeout
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        ignoreExceptions:
+          - java.lang.NullPointerException
+        retry-exceptions:
+          - java.util.concurrent.TimeoutException
+
+
