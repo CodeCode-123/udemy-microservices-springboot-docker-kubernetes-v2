@@ -95,5 +95,12 @@ resilience4j:
           - java.lang.NullPointerException
         retry-exceptions:
           - java.util.concurrent.TimeoutException
+  ratelimiter:
+    configs:
+      default:
+        timeout-duration: 1000  # a maximum time that thread will wait for the next refresh period with its refresh quota to arrive
+        limit-refresh-period: 5000  # every 5 sec the quota is renewed
+        limit-for-period: 1  # only 1 request is allowed per 5 sec window
+
 
 
