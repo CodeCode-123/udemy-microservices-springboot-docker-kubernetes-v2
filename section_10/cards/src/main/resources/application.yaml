@@ -64,3 +64,10 @@ logging:
     com:
       eazybytes:
         cards: debug
+
+resilience4j:
+  bulkhead:
+    configs:
+      default:
+        max-concurrent-calls: 2  # at most, 2 calls to this API can run at the same time
+        max-wait-duration: 1  # how long a request will wait for a free slot before giving up, if both slots are busy, the incoming request will wait for 1 ms before falls back

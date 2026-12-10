@@ -103,7 +103,7 @@
 						</platforms>
 					</from>
 					<to>
-						<image>codecode123/${project.artifactId}:s9-v2</image>
+						<image>codecode123/${project.artifactId}:s10-v2</image>
 					</to>
 				</configuration>
 			</plugin>
