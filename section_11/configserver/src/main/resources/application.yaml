@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: configserver
+  profiles:
+#    active: native
+    active: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: "https://github.com/CodeCode-123/udemy-microservices-section6-v2-spring-cloud-config-yamls-v2.git"
+          default-label: main
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: 8071
+
+encrypt:
+  key: "c3a3f3cdf4dce4145932ed6b5585367f3dc7ad979b1794e983aaa5910df185d8"
+
+
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
