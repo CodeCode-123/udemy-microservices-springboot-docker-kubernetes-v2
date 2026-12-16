@@ -7,6 +7,7 @@ import com.eazybytes.loans.exception.ResourceNotFoundException;
 import com.eazybytes.loans.mapper.LoansMapper;
 import com.eazybytes.loans.repository.LoansRepository;
 import com.eazybytes.loans.service.ILoansService;
+import io.micrometer.core.instrument.MeterRegistry;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,8 @@ import java.util.Random;
 public class LoansServiceImpl implements ILoansService {
     private static final Logger logger = LoggerFactory.getLogger(LoansServiceImpl.class);
     private final LoansRepository loansRepository;
+    private final MeterRegistry meterRegistry;
+
 
     /**
      *
@@ -35,6 +38,7 @@ public class LoansServiceImpl implements ILoansService {
         Loans newLoan = loansRepository.save(createNewLoan(mobileNumber));
         logger.debug("Created new loan with loanNumber: {} for mobileNumber: {}",
                 newLoan.getLoanNumber(), mobileNumber);
+        meterRegistry.counter("loans.operations", "operation", "created").increment();
     }
 
     /**
@@ -80,6 +84,7 @@ public class LoansServiceImpl implements ILoansService {
         LoansMapper.mapToLoans(loansDto, loans);
         loansRepository.save(loans);
         logger.debug("Updated loan with loanNumber: {}", loansDto.getLoanNumber());
+        meterRegistry.counter("loans.operations", "operation", "updated").increment();
         return true;
     }
 
@@ -95,6 +100,7 @@ public class LoansServiceImpl implements ILoansService {
         );
         loansRepository.deleteById(loans.getLoanId());
         logger.debug("Deleted loan with loanNumber: {}", loans.getLoanNumber());
+        meterRegistry.counter("loans.operations", "operation", "deleted").increment();
         return true;
     }
 }
