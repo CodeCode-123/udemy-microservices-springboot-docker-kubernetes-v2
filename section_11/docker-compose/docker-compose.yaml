@@ -13,8 +13,21 @@ services:
       file: common-config.yaml
       service: network-deploy-service
 
+  grafana-lgtm:
+    image: 'grafana/otel-lgtm'
+    container_name: grafana-lgtm-ms
+    ports:
+      - '3000:3000'
+      - '4317:4317'
+      - '4318:4318'
+    volumes:
+      - grafana-lgtm-data:/data
+    extends:
+      file: common-config.yaml
+      service: network-deploy-service
+
   configserver:
-    image: "codecode123/configserver:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/configserver:${IMAGE_TAG:-s11-v2}"
     container_name: configserver-ms
     ports:
       - "8071:8071"
@@ -29,7 +42,7 @@ services:
       service: microservice-base-config
 
   eurekaserver:
-    image: "codecode123/eurekaserver:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/eurekaserver:${IMAGE_TAG:-s11-v2}"
     container_name: eurekaserver-ms
     ports:
       - "8070:8070"
@@ -47,7 +60,7 @@ services:
       service: microservice-configserver-config
 
   accounts:
-    image: "codecode123/accounts:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/accounts:${IMAGE_TAG:-s11-v2}"
     container_name: accounts-ms
     ports:
       - "8080:8080"
@@ -67,7 +80,7 @@ services:
       service: microservice-eureka-config
 
   loans:
-    image: "codecode123/loans:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/loans:${IMAGE_TAG:-s11-v2}"
     container_name: loans-ms
     ports:
       - "8090:8090"
@@ -87,7 +100,7 @@ services:
       service: microservice-eureka-config
 
   cards:
-    image: "codecode123/cards:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/cards:${IMAGE_TAG:-s11-v2}"
     container_name: cards-ms
     ports:
       - "9000:9000"
@@ -107,7 +120,7 @@ services:
       service: microservice-eureka-config
 
   gatewayserver:
-    image: "codecode123/gatewayserver:${IMAGE_TAG:-s10-v2}"
+    image: "codecode123/gatewayserver:${IMAGE_TAG:-s11-v2}"
     container_name: gatewayserver-ms
     ports:
       - "8072:8072"
@@ -135,4 +148,4 @@ networks:
 
 
 volumes:
-  redis_data:
+  grafana-lgtm-data:
