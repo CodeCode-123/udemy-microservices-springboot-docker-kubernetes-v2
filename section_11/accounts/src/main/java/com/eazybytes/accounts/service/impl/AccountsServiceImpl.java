@@ -14,6 +14,8 @@ import com.eazybytes.accounts.repository.CustomerRepository;
 import com.eazybytes.accounts.service.IAccountsService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.nio.ReadOnlyBufferException;
@@ -24,7 +26,7 @@ import java.util.Random;
 @Service
 @AllArgsConstructor
 public class AccountsServiceImpl implements IAccountsService {
-
+    private static final Logger logger = LoggerFactory.getLogger(AccountsServiceImpl.class);
     private final AccountsRepository accountsRepository;
     private final CustomerRepository customerRepository;
 
@@ -71,6 +73,7 @@ public class AccountsServiceImpl implements IAccountsService {
         boolean isUpdated = false;
         AccountsDto accountsDto = customerDto.getAccountsDto();
         if (accountsDto != null) {
+            logger.debug("Updating account with accountNumber: {}", accountsDto.getAccountNumber());
             //Account number should not be changed
             Accounts accounts = accountsRepository.findById(accountsDto.getAccountNumber()).orElseThrow(
                     () -> new ResourceNotFoundException("Accounts", "accountsNumber", String.valueOf(accountsDto.getAccountNumber()))
@@ -97,6 +100,7 @@ public class AccountsServiceImpl implements IAccountsService {
         );
         accountsRepository.deleteByCustomerId(customer.getCustomerId());
         customerRepository.deleteById(customer.getCustomerId());
+        logger.debug("Deleted account and customer records for customerId: {}", customer.getCustomerId());
         return true;
     }
 }

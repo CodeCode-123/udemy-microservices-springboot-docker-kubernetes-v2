@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Component
 @HttpServiceFallback(value = LoansFallback.class, group = "loans")
 public class LoansFallback {
-    public ResponseEntity<LoansDto> fetchLoanDetails(String correlationId, String mobileNumber) {
+    public ResponseEntity<LoansDto> fetchLoanDetails(String mobileNumber) {
         return null;
     }
 }

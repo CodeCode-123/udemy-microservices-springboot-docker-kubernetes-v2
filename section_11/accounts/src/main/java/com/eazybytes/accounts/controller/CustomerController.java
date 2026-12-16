@@ -56,18 +56,13 @@ public class CustomerController {
             )
     })
     @GetMapping("/fetchCustomerDetails")
-//    @CircuitBreaker(name="customerServiceClient", fallbackMethod = "getCustomerFallback")
     public ResponseEntity<?> fetchCustomerDetails(
-            @RequestHeader("eazybank-correlation-id") String correlationId,
             @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
             String mobileNumber) {
-        logger.debug("eazyBank-correlation-id found: {}", correlationId);
-        CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber, correlationId);
+//        logger.debug("eazyBank-correlation-id found: {}", correlationId);
+        logger.info("Fetching customer details for mobileNumber: {}", mobileNumber);
+        CustomerDetailsDto customerDetailsDto = iCustomerService.fetchCustomerDetails(mobileNumber);
+        logger.info("Successfully fetched customer details for mobileNumber: {}", mobileNumber);
         return ResponseEntity.status(HttpStatus.SC_OK).body(customerDetailsDto);
     }
-
-//    public ResponseEntity<?> getCustomerFallback(String correlationId, String mobileNumber, Throwable t) {
-//        return ResponseEntity.status(HttpStatus.SC_NOT_FOUND)
-//                .body("An error occurred. Please try after some time or contact support team!!!");
-//    }
 }

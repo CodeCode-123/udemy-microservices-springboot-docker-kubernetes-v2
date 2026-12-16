@@ -9,6 +9,8 @@ import com.eazybytes.cards.mapper.CardsMapper;
 import com.eazybytes.cards.repository.CardsRepository;
 import com.eazybytes.cards.service.ICardsService;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -17,6 +19,7 @@ import java.util.Random;
 @Service
 @AllArgsConstructor
 public class CardsServiceImpl implements ICardsService {
+    private static final Logger logger = LoggerFactory.getLogger(CardsServiceImpl.class);
     private final CardsRepository cardsRepository;
 
     /**
@@ -27,9 +30,12 @@ public class CardsServiceImpl implements ICardsService {
     public void createCard(String mobileNumber) {
         Optional<Cards> cardsOptional = cardsRepository.findByMobileNumber(mobileNumber);
         if (cardsOptional.isPresent()) {
+            logger.warn("Card already registered with mobileNumber: {}", mobileNumber);
             throw new CardAlreadyExistsException("Card already registered with given mobileNumber " + mobileNumber);
         }
-        cardsRepository.save(createNewCard(mobileNumber));
+        Cards newCard = cardsRepository.save(createNewCard(mobileNumber));
+        logger.debug("Created new card with cardNumber: {} for mobileNumber: {}",
+                newCard.getCardNumber(), mobileNumber);
     }
 
     /**
@@ -73,6 +79,7 @@ public class CardsServiceImpl implements ICardsService {
                 () -> new ResourceNotFoundException("Card", "cardNumber", cardsDto.getCardNumber())
         );
         cardsRepository.save(CardsMapper.mapToCards(cardsDto, cards));
+        logger.debug("Updated card with cardNumber: {}", cardsDto.getCardNumber());
         return true;
     }
 
@@ -87,6 +94,7 @@ public class CardsServiceImpl implements ICardsService {
                 () -> new ResourceNotFoundException("Card", "mobileNumber", mobileNumber)
         );
         cardsRepository.deleteById(cards.getCardId());
+        logger.debug("Deleted card with cardNumber: {}", cards.getCardNumber());
         return true;
     }
 }
