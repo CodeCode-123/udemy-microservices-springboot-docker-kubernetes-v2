@@ -1,5 +1,20 @@
 name: eazybank-microservices
 services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    container_name: keycloak
+    ports:
+      - "127.0.0.1:7080:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: "${KEYCLOAK_ADMIN:-admin}"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_ADMIN_PASSWORD:-admin}"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+    command: "start-dev"
+    extends:
+      file: common-config.yaml
+      service: network-deploy-service
+
   redis:
     image: redis
     container_name: shop-redis
@@ -62,8 +77,8 @@ services:
   accounts:
     image: "codecode123/accounts:${IMAGE_TAG:-s12-v2}"
     container_name: accounts-ms
-    ports:
-      - "8080:8080"
+#    ports:
+#      - "8080:8080"      # only access through gateway server
     healthcheck:
       test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health/readiness || exit 1" ]
       interval: 10s
@@ -82,8 +97,8 @@ services:
   loans:
     image: "codecode123/loans:${IMAGE_TAG:-s12-v2}"
     container_name: loans-ms
-    ports:
-      - "8090:8090"
+#    ports:
+#      - "8090:8090"         # only access through gateway server
     healthcheck:
       test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8090/actuator/health/readiness || exit 1" ]
       interval: 10s
@@ -102,8 +117,8 @@ services:
   cards:
     image: "codecode123/cards:${IMAGE_TAG:-s12-v2}"
     container_name: cards-ms
-    ports:
-      - "9000:9000"
+#    ports:
+#      - "9000:9000"       # only access through gateway server
     healthcheck:
       test: [ "CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:9000/actuator/health/readiness || exit 1" ]
       interval: 10s
@@ -138,6 +153,7 @@ services:
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_DATA_REDIS_TIMEOUT: 1s
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: "http://keycloak:8080/realms/master/protocol/openid-connect/certs"
     extends:
       file: common-config.yaml
       service: microservice-eureka-config
@@ -146,6 +162,6 @@ networks:
   eazybank:
     driver: bridge
 
-
 volumes:
   grafana-lgtm-data:
+  keycloak_data:
