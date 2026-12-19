@@ -4,6 +4,19 @@ spring:
   cloud:
     function:
       definition: email|sms    # compose multiple functions together using pipe
+    stream:
+      bindings:
+        emailsms-in-0:  # input to the application, the message leaves the broker, the application's internal input binding
+          destination: send-communication  # the topic name on the broker
+          group: ${spring.application.name}  # necessary for consumer, multiple instances will share the same name rather than random name for each
+        emailsms-out-0: # method name + -out-0
+          destination: communication-sent  # exchange (or topic)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    connection-timeout: 10s
 
 server:
   port: 9010

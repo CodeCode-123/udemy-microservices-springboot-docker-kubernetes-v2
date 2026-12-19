@@ -1,5 +1,27 @@
 name: eazybank-microservices
 services:
+  rabbit:
+    image: rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set RABBITMQ_DEFAULT_USER in the env file}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set RABBITMQ_DEFAULT_PASS in the env file}
+    extends:
+      file: common-config.yaml
+      service: network-deploy-service
+
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.3
     container_name: keycloak
@@ -42,7 +64,7 @@ services:
       service: network-deploy-service
 
   configserver:
-    image: "codecode123/configserver:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/configserver:${IMAGE_TAG:-s13-v2}"
     container_name: configserver-ms
     ports:
       - "8071:8071"
@@ -57,7 +79,7 @@ services:
       service: microservice-base-config
 
   eurekaserver:
-    image: "codecode123/eurekaserver:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/eurekaserver:${IMAGE_TAG:-s13-v2}"
     container_name: eurekaserver-ms
     ports:
       - "8070:8070"
@@ -74,8 +96,20 @@ services:
       file: common-config.yaml
       service: microservice-configserver-config
 
+  message:
+    image: "codecode123/message:${IMAGE_TAG:-s13-v2}"
+    container_name: message-ms
+    depends_on:
+      rabbit:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
+    extends:
+      file: common-config.yaml
+      service: network-deploy-service
+
   accounts:
-    image: "codecode123/accounts:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/accounts:${IMAGE_TAG:-s13-v2}"
     container_name: accounts-ms
 #    ports:
 #      - "8080:8080"      # only access through gateway server
@@ -90,12 +124,16 @@ services:
         condition: service_healthy
       eurekaserver:
         condition: service_healthy
+      rabbit:
+        condition: service_healthy
+    environment:
+      SPRING_RABBITMQ_HOST: "rabbit"
     extends:
       file: common-config.yaml
       service: microservice-eureka-config
 
   loans:
-    image: "codecode123/loans:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/loans:${IMAGE_TAG:-s13-v2}"
     container_name: loans-ms
 #    ports:
 #      - "8090:8090"         # only access through gateway server
@@ -115,7 +153,7 @@ services:
       service: microservice-eureka-config
 
   cards:
-    image: "codecode123/cards:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/cards:${IMAGE_TAG:-s13-v2}"
     container_name: cards-ms
 #    ports:
 #      - "9000:9000"       # only access through gateway server
@@ -135,7 +173,7 @@ services:
       service: microservice-eureka-config
 
   gatewayserver:
-    image: "codecode123/gatewayserver:${IMAGE_TAG:-s12-v2}"
+    image: "codecode123/gatewayserver:${IMAGE_TAG:-s13-v2}"
     container_name: gatewayserver-ms
     ports:
       - "8072:8072"

@@ -28,6 +28,22 @@ spring:
         base-url: lb://loans
       cards:
         base-url: lb://cards
+  cloud:
+    function:
+      definition: updateCommunication
+    stream:
+      bindings:
+        updateCommunication-in-0:
+          destination: communication-sent
+          group: ${spring.application.name}   # consumer group, multiple instances share a same group name, a message is only processed by one
+        sendCommunication-out-0:  # method name + -out-0
+          destination: send-communication  # exchange (or topic in kafka) name
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    connection-timeout: 10s
 
 management:
   endpoints:

@@ -13,6 +13,8 @@ public class MessageFunctions {
 
     private static final Logger logger = LoggerFactory.getLogger(MessageFunctions.class);
 
+    //the consumer functions will automatically receive message accountsMessageDto from the producer
+    //and print it out in the logger
     @Bean
     public Function<AccountsMessageDto, AccountsMessageDto> email() {
         return accountsMessageDto -> {
