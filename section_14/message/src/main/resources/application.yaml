@@ -11,12 +11,10 @@ spring:
           group: ${spring.application.name}  # necessary for consumer, multiple instances will share the same name rather than random name for each
         emailsms-out-0: # method name + -out-0
           destination: communication-sent  # exchange (or topic)
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
-    connection-timeout: 10s
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
 
 server:
   port: 9010
