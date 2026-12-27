@@ -1,0 +1,18 @@
+package com.eazybytes.configserver.config;
+
+import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.ApplicationListener;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class OpenTelemetryLoggingConfig {
+
+    // Wait the application fully started up, then inject OpenTelemtry instance that we received from the framework
+    @Bean
+    ApplicationListener<ApplicationReadyEvent> openTelemetryAppenderInstaller(OpenTelemetry openTelemetry) {
+        return event -> OpenTelemetryAppender.install(openTelemetry);
+    }
+}
