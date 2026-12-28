@@ -1,9 +1,9 @@
 apiVersion: v2
-name: eurekaserver
-description: Eureka service registry
+name: discoveryserver
+description: Spring Cloud Kubernetes Discovery Server - service registry backed by the Kubernetes API
 type: application
 version: 0.1.0
-appVersion: "s17-v2"
+appVersion: "3.3.0"
 
 dependencies:
   - name: eazybank-common

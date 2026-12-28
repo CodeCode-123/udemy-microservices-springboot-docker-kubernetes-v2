@@ -11,15 +11,14 @@ import io.swagger.v3.oas.annotations.info.License;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.web.service.registry.ImportHttpServices;
 
 @SpringBootApplication
+@EnableDiscoveryClient
 @ImportHttpServices(group = "loans", types = LoansClient.class)
 @ImportHttpServices(group = "cards", types = CardsClient.class)
-//@ComponentScans({ @ComponentScan("com.eazybytes.accounts.controller")})
-//@EnableJpaRepositories("com.eazybytes.accounts.repository")
-//@EntityScan("com.eazybytes.accounts.model") //Only used when the packages are outside the auto-scan scope
 @EnableJpaAuditing(auditorAwareRef = "auditAwareImpl")
 @EnableConfigurationProperties(value = {AccountsContactInfoDto.class})
 @OpenAPIDefinition(

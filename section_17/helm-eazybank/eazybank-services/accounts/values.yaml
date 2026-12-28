@@ -8,11 +8,11 @@ deploymentName: accounts-deployment
 serviceName: accounts
 appLabel: accounts
 
-replicaCount: 1
+replicaCount: 2
 
 image:
   repository: codecode123/accounts
-  tag: s14-v2
+  tag: s17-v2
 
 containerPort: 8080
 
@@ -22,7 +22,7 @@ service:
 
 profileEnabled: true
 configImportEnabled: true
-eurekaEnabled: true
+discoveryEnabled: true
 jwkEnabled: false
 redisEnabled: false
 kafkaEnabled: true

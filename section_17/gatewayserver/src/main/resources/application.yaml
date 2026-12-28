@@ -9,13 +9,13 @@ spring:
     gateway:
       server:
         webflux:
-          discovery:
-            locator:
-              enabled: false
-              lower-case-service-id: true
           httpclient:
             connect-timeout: 1000
             response-timeout: 10s
+    kubernetes:
+      discovery:
+        all-namespaces: true
+        enabled: true  # enable Kubernetes discovery in the gateway server
   security:
     oauth2:
       resourceserver:

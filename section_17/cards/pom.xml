@@ -90,7 +90,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+			<artifactId>spring-cloud-starter-kubernetes-discoveryclient</artifactId>
 		</dependency>
 		<!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-opentelemetry -->
 		<dependency>
@@ -162,7 +162,7 @@
 						</platforms>
 					</from>
 					<to>
-						<image>codecode123/${project.artifactId}:s1-v2</image>
+						<image>codecode123/${project.artifactId}:s17-v2</image>
 					</to>
 				</configuration>
 			</plugin>

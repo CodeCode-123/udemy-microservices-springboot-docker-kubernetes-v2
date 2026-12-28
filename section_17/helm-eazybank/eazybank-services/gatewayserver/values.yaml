@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   repository: codecode123/gatewayserver
-  tag: s14-v2
+  tag: s17-v2
 
 containerPort: 8072
 
@@ -17,7 +17,7 @@ service:
 
 profileEnabled: true
 configImportEnabled: true
-eurekaEnabled: true
+discoveryEnabled: true
 jwkEnabled: true
 redisEnabled: true
 kafkaEnabled: false

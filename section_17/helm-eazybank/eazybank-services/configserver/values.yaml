@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   repository: codecode123/configserver
-  tag: s14-v2
+  tag: s17-v2
 
 containerPort: 8071
 
@@ -16,7 +16,7 @@ service:
 
 profileEnabled: false
 configImportEnabled: false
-eurekaEnabled: false
+discoveryEnabled: false
 jwkEnabled: false
 redisEnabled: false
 kafkaEnabled: false

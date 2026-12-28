@@ -6,7 +6,7 @@ replicaCount: 1
 
 image:
   repository: codecode123/message
-  tag: s14-v2
+  tag: s17-v2
 
 # No containerPort - this service has no HTTP surface (Kafka
 # consumer/producer only), so eazybank-common's deployment template skips
@@ -14,7 +14,7 @@ image:
 
 profileEnabled: false
 configImportEnabled: false
-eurekaEnabled: false
+discoveryEnabled: false
 jwkEnabled: false
 redisEnabled: false
 kafkaEnabled: true
