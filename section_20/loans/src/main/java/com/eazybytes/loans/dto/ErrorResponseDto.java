@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.http.HttpStatus;
+
 import java.time.LocalDateTime;
 
 @Schema(
@@ -30,7 +31,7 @@ public class ErrorResponseDto {
     private String errorMsg;
 
     @Schema(
-            description = "Time representing when the error happened"
+            description = "Time representing the error happened"
     )
     private LocalDateTime errorTime;
 }

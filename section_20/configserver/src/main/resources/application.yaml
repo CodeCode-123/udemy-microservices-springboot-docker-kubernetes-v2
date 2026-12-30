@@ -35,18 +35,18 @@ management:
     logging:
       export:
         otlp:
-          endpoint: http://localhost:4318/v1/logs
+          endpoint: http://localhost:4318/v1/logs         #http://host.docker.internal:4318/v1/logs when running a docker container
     tracing:
       export:
         otlp:
-          endpoint: http://localhost:4318/v1/traces
+          endpoint: http://localhost:4318/v1/traces          #http://host.docker.internal:4318/v1/traces when running a docker container
   tracing:
     sampling:
       probability: 1.0
   otlp:
     metrics:
       export:
-        url: http://localhost:4318/v1/metrics
+        url: http://localhost:4318/v1/metrics    #http://host.docker.internal:4318/v1/metrics when running a docker container
         step: 10s
   metrics:
     tags:
